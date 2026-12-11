@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday Khoerudina! 🎉🎂</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0b0618;
+      --pink-glow: #ff4d94;
+      --gold-glow: #ffd166;
+      --purple-glow: #9b5de5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #1f103b 0%, #0d071c 55%, #06030e 100%);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Fullscreen Interactive Fireworks & Confetti Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Ambient Floating Hearts & Stars */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+      opacity: 0.45;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% { opacity: 0.6; }
+      85% { opacity: 0.6; }
+      100% {
+        transform: translateY(-15vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Glowing Gradient Text */
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #fff5d6 0%, #ffd166 45%, #ff758f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(255, 117, 143, 0.35));
+    }
+
+    /* Pulse & Wobble Animations */
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px rgba(255, 77, 148, 0.6), 0 0 50px rgba(255, 209, 102, 0.3);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 40px rgba(255, 77, 148, 0.9), 0 0 75px rgba(255, 209, 102, 0.55);
+      }
+    }
+
+    .btn-magic {
+      animation: pulseGlow 2.4s infinite ease-in-out;
+      background: linear-gradient(135deg, #ff4d94 0%, #ff758f 50%, #ffb703 100%);
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      15% { transform: rotate(-5deg) scale(1.03); }
+      30% { transform: rotate(5deg) scale(1.03); }
+      45% { transform: rotate(-4deg) scale(1.02); }
+      60% { transform: rotate(4deg) scale(1.02); }
+      75% { transform: rotate(0deg) scale(1); }
+    }
+
+    .gift-box-idle {
+      animation: giftShake 2.8s infinite ease-in-out;
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .gift-box-idle:hover {
+      filter: brightness(1.15);
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+      25% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); opacity: 0.92; }
+      50% { transform: translateX(-50%) scale(0.95, 1.06) rotate(-1deg); opacity: 1; }
+      75% { transform: translateX(-50%) scale(1.05, 0.96) rotate(3deg); opacity: 0.95; }
+    }
+
+    .candle-flame {
+      animation: flicker 0.6s infinite alternate ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    @keyframes smokeRise {
+      0% { transform: translate(-50%, 0) scale(0.5); opacity: 0.8; }
+      100% { transform: translate(-50%, -45px) scale(2); opacity: 0; }
+    }
+
+    .smoke-puff {
+      animation: smokeRise 1.3s ease-out forwards;
+    }
+
+    /* Block Blast Custom Grid & Pieces */
+    .bb-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      background: rgba(15, 10, 32, 0.85);
+      padding: 8px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 4px 20px rgba(0,0,0,0.6);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .bb-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      transition: background-color 0.12s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .bb-cell.filled {
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.45), inset 0 -3px 5px rgba(0,0,0,0.35);
+    }
+
+    .bb-cell.preview-valid {
+      background: rgba(255, 209, 102, 0.45) !important;
+      box-shadow: inset 0 0 8px #ffd166;
+    }
+
+    .bb-cell.preview-invalid {
+      background: rgba(255, 77, 109, 0.35) !important;
+    }
+
+    @keyframes cellPop {
+      0% { transform: scale(1.2); filter: brightness(1.8); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    .bb-cell.clearing {
+      animation: cellPop 0.35s ease-out forwards;
+    }
+
+    .piece-slot {
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px dashed rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: none;
+    }
+
+    .piece-slot.selected {
+      background: rgba(255, 77, 148, 0.18);
+      border: 2px solid #ff4d94;
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 10px 25px rgba(255, 77, 148, 0.3);
+    }
+
+    /* Section Reveal Transition */
+    .stage-section {
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hidden-stage {
+      display: none;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .visible-stage {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0618; }
+    ::-webkit-scrollbar-thumb { background: #3b2366; border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+  <!-- Interactive Fireworks & Explosion Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Floating Ambient Particles Container -->
+  <div id="ambient-container"></div>
+
+  <!-- Top Floating Controls (Sound & Quick Nav) -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 py-3 flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto glass-card px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium text-pink-200">
+      <span class="inline-block w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
+      <span>Spesial untuk <strong>Khoerudina</strong> ✨</span>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button id="btn-firework-burst" title="Ledakkan Kembang Api!" class="glass-card hover:bg-white/15 active:scale-95 transition px-3 py-2 rounded-full text-sm font-semibold text-amber-300 flex items-center gap-1.5">
+        <span>🎆</span>
+        <span class="hidden sm:inline">Ledakan!</span>
+      </button>
+      <button id="btn-audio-toggle" class="glass-card hover:bg-white/15 active:scale-95 transition px-3.5 py-2 rounded-full text-sm font-semibold text-pink-200 flex items-center gap-1.5">
+        <span id="audio-icon">🔇</span>
+        <span id="audio-label" class="hidden sm:inline">Musik Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="relative z-10 max-w-4xl mx-auto px-4 pt-20 pb-24 space-y-16">
+
+    <!-- =========================================================
+         STAGE 1: GRAND ENTRANCE & EXPLOSION WELCOME
+    ========================================================== -->
+    <section id="stage-intro" class="min-h-[82vh] flex flex-col items-center justify-center text-center py-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-300 text-xs sm:text-sm font-semibold mb-6 animate-bounce">
+        <span>🎉</span> HARI YANG PALING SPESIAL TELAH TIBA <span>🎉</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-tight mb-4">
+        <span class="block text-white drop-shadow-md">Happy Birthday,</span>
+        <span class="text-gradient-gold block mt-1">Khoerudina! 🎂✨</span>
+      </h1>
+
+      <p class="max-w-xl text-slate-300 text-base sm:text-lg leading-relaxed mb-8 px-2">
+        Selamat ulang tahun sayang! Hari ini penuh kejutan, doa terbaik, kado misteri, dan kenangan indah perjalanan <span class="text-amber-300 font-semibold">4 tahun kita bersama</span>. Tap di mana saja untuk menyalakan kembang api!
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4">
+        <button id="btn-start-surprise" class="btn-magic text-white font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-full shadow-2xl active:scale-95 transition flex items-center gap-3 cursor-pointer">
+          <span>Buka Kejutan Spesial</span>
+          <span class="text-2xl">🎁</span>
+        </button>
+      </div>
+
+      <p class="mt-6 text-xs text-slate-400">
+        💡 Tip: Aktifkan suara di pojok kanan atas untuk lagu ulang tahun & efek ledakan!
+      </p>
+    </section>
+
+    <!-- =========================================================
+         STAGE 2: INTERACTIVE BIRTHDAY CAKE & LOVE LETTER
+    ========================================================== -->
+    <section id="stage-cake" class="hidden-stage space-y-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-56 h-56 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Misi Pertama • Make a Wish
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2">Tiup Lilin Ulang Tahunmu 🕯️</h2>
+        <p id="cake-instruction" class="text-slate-300 text-sm sm:text-base mb-8">
+          Pejamkan mata sejenak, ucapkan harapan terbaikmu, lalu <strong>klik semua nyala api lilin</strong> di bawah ini!
+        </p>
+
+        <!-- Interactive SVG/HTML Multi-Tier Cake -->
+        <div class="relative mx-auto w-64 sm:w-72 pt-14 pb-4 select-none">
+          <!-- Candles Row -->
+          <div id="candles-container" class="flex justify-center gap-6 sm:gap-8 relative z-20 -mb-2">
+            <!-- Candle 1 -->
+            <div class="candle-item relative flex flex-col items-center cursor-pointer group" data-lit="true">
+              <div class="flame-wrapper relative w-6 h-8 flex items-end justify-center">
+                <div class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-white shadow-[0_0_18px_#ffb703]"></div>
+              </div>
+              <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-pink-300 to-pink-500 border border-pink-200/40 shadow-md"></div>
+            </div>
+            <!-- Candle 2 -->
+            <div class="candle-item relative flex flex-col items-center cursor-pointer group" data-lit="true">
+              <div class="flame-wrapper relative w-6 h-8 flex items-end justify-center">
+                <div class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-white shadow-[0_0_18px_#ffb703]"></div>
+              </div>
+              <div class="w-3.5 h-14 rounded-t-md bg-gradient-to-b from-amber-200 to-amber-500 border border-amber-100/40 shadow-md"></div>
+            </div>
+            <!-- Candle 3 -->
+            <div class="candle-item relative flex flex-col items-center cursor-pointer group" data-lit="true">
+              <div class="flame-wrapper relative w-6 h-8 flex items-end justify-center">
+                <div class="candle-flame w-4 h-7 rounded-full bg-gradient-to-t from-orange-500 via-amber-300 to-white shadow-[0_0_18px_#ffb703]"></div>
+              </div>
+              <div class="w-3.5 h-12 rounded-t-md bg-gradient-to-b from-purple-300 to-purple-500 border border-purple-200/40 shadow-md"></div>
+            </div>
+          </div>
+
+          <!-- Top Tier -->
+          <div class="mx-auto w-44 h-16 rounded-t-2xl bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 relative shadow-lg border-b-4 border-rose-600/40 flex items-center justify-center">
+            <div class="absolute top-0 left-0 right-0 h-4 bg-white/90 rounded-t-2xl"></div>
+            <span class="text-xs font-bold tracking-widest text-white/90 mt-2">KHOERUDINA</span>
+          </div>
+
+          <!-- Bottom Tier -->
+          <div class="mx-auto w-60 h-20 rounded-t-2xl rounded-b-xl bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 relative shadow-2xl flex items-center justify-around px-4">
+            <div class="absolute top-0 left-0 right-0 h-4 bg-amber-200/95 rounded-t-xl"></div>
+            <span class="text-lg mt-2">🍓</span>
+            <span class="text-lg mt-2">💖</span>
+            <span class="text-lg mt-2">🍓</span>
+          </div>
+
+          <!-- Cake Plate -->
+          <div class="mx-auto w-72 h-4 rounded-full bg-gradient-to-r from-slate-300 via-white to-slate-300 shadow-xl mt-0.5"></div>
+        </div>
+
+        <!-- Love Letter (Revealed after blowing candles) -->
+        <div id="love-letter-box" class="hidden mt-8 text-left max-w-2xl mx-auto bg-white/10 border border-pink-300/25 rounded-2xl p-6 sm:p-8 shadow-inner">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-serif-romantic italic text-xl sm:text-2xl text-amber-300">Untuk Khoerudina Tersayang,</span>
+            <span class="text-2xl">💌</span>
+          </div>
+          <p id="love-letter-text" class="text-slate-100 leading-relaxed text-sm sm:text-base space-y-3 font-normal"></p>
+          <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <span class="text-xs text-pink-300 font-medium">✨ Harapanmu telah diterbangkan ke langit!</span>
+            <button id="btn-to-gifts" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 to-amber-500 text-white font-display font-semibold text-sm sm:text-base shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer">
+              Lanjut Buka Kado Lucky Gift 🎁 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: LUCKY GIFT UNBOXING (GACHA MYSTERY BOXES)
+    ========================================================== -->
+    <section id="stage-gifts" class="hidden-stage space-y-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-pink-400/15 border border-pink-300/30 text-pink-300 text-xs font-bold uppercase tracking-wider mb-3">
+          Misi Kedua • Lucky Gift Unboxing
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2">Pilih & Ledakkan Kotak Kadomu! 🎁💥</h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8">
+          Ada 4 kotak kejutan spesial buat kamu. Klik kotak yang kamu pilih untuk melihat hadiah keberuntunganmu! (Boleh buka semuanya kok! 😉)
+        </p>
+
+        <!-- 4 Mystery Gift Boxes Grid -->
+        <div id="gift-boxes-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+          <!-- Generated dynamically via JS -->
+        </div>
+
+        <!-- Unlocked Lucky Vouchers List -->
+        <div id="claimed-vouchers-container" class="mt-8 space-y-3 max-w-2xl mx-auto"></div>
+
+        <!-- Proceed to Block Blast Challenge -->
+        <div id="next-to-game-wrap" class="hidden mt-8 pt-6 border-t border-white/10">
+          <p class="text-amber-300 text-sm font-medium mb-4">
+            🌟 Kado utama masih terkunci! Selesaikan tantangan mini-game <strong>Block Blast</strong> untuk membuka <strong>Video Kenangan 4 Tahun Kita</strong>!
+          </p>
+          <button id="btn-to-game" class="btn-magic px-7 py-3.5 rounded-full text-white font-display font-bold text-base sm:text-lg shadow-xl active:scale-95 transition cursor-pointer">
+            Mainkan Block Blast & Buka Kado Utama 🧩🔥
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4: PLAYABLE BLOCK BLAST MINI-GAME
+    ========================================================== -->
+    <section id="stage-game" class="hidden-stage space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-purple-400/20 border border-purple-300/30 text-purple-200 text-xs font-bold uppercase tracking-wider mb-1">
+              Misi Terakhir • Tantangan Spesial
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">Block Blast: Love Edition 🧩💖</h2>
+          </div>
+
+          <div class="flex items-center gap-3 bg-black/30 px-4 py-2.5 rounded-2xl border border-white/10">
+            <div>
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider">Skor Kamu</div>
+              <div id="bb-score" class="text-2xl font-display font-bold text-amber-300">0</div>
+            </div>
+            <div class="h-8 w-px bg-white/15"></div>
+            <div>
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider">Target Hadiah</div>
+              <div class="text-2xl font-display font-bold text-pink-400">250</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar to Unlock 4-Year Video -->
+        <div class="mb-6">
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span class="text-pink-200">Progres Membuka Video Kenangan 4 Tahun</span>
+            <span id="bb-progress-text" class="text-amber-300">0%</span>
+          </div>
+          <div class="w-full h-3.5 bg-white/10 rounded-full overflow-hidden p-0.5 border border-white/10">
+            <div id="bb-progress-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-pink-500 via-rose-400 to-amber-400 transition-all duration-300"></div>
+          </div>
+        </div>
+
+        <!-- Game Area: 8x8 Grid + 3 Piece Tray -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 flex flex-col items-center">
+            <div id="bb-board" class="bb-grid w-full max-w-[340px] sm:max-w-[380px]"></div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col justify-between space-y-4">
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+              <p class="text-xs sm:text-sm text-slate-300 mb-3 text-center">
+                <strong>Cara Main:</strong> Pilih balok di bawah (atau tarik langsung) lalu tap kotak di papan 8×8 untuk menyusun baris/kolom penuh!
+              </p>
+
+              <!-- 3 Available Pieces -->
+              <div id="bb-tray" class="grid grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <button id="bb-reset-btn" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-slate-200 transition cursor-pointer">
+                🔄 Ulang Papan
+              </button>
+              <button id="bb-skip-btn" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/30 text-xs font-semibold text-amber-200 transition cursor-pointer">
+                ✨ Buka Langsung Hadiahnya
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 5: GRAND FINALE — 4-YEAR RELATIONSHIP VIDEO GIFT
+    ========================================================== -->
+    <section id="stage-finale" class="hidden-stage space-y-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden border-2 border-amber-300/40">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-bold mb-4">
+          <span>🏆</span> KADO UTAMA TERBUKA • 4 TAHUN BERSAMA <span>🏆</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-bold text-gradient-gold mb-3">
+          4 Tahun Perjalanan Cinta Kita ❤️
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8">
+          Selamat ulang tahun sekali lagi, <strong>Khoerudina</strong>. Terima kasih sudah menemani, bersabar, dan tumbuh bersama selama 4 tahun yang luar biasa ini.
+        </p>
+
+        <!-- Romantic Video Frame Container -->
+        <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden border-2 border-pink-400/40 shadow-[0_0_50px_rgba(255,77,148,0.25)] bg-black relative">
+          <!-- Mode 1: Built-in Animated 4-Year Memory Movie Canvas -->
+          <div id="animated-story-wrapper" class="relative aspect-video w-full bg-slate-950">
+            <canvas id="memory-movie-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Story Controls Overlay -->
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-black/60 backdrop-blur-md px-4 py-2 rounded-xl border border-white/15">
+              <button id="btn-movie-playpause" class="text-xs sm:text-sm font-bold text-amber-300 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                <span id="movie-play-icon">⏸️</span>
+                <span id="movie-play-label">Jeda Film</span>
+              </button>
+              <span id="movie-chapter-badge" class="text-[11px] sm:text-xs text-pink-200 font-medium">
+                Bab 1/5 • Awal Cerita Kita
+              </span>
+              <button id="btn-movie-restart" class="text-xs text-slate-300 hover:text-white cursor-pointer">
+                ↺ Ulang
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode 2: Custom Uploaded Real Video Player (Hidden until user uploads video) -->
+          <div id="custom-video-wrapper" class="hidden relative aspect-video w-full bg-black">
+            <video id="custom-memory-video" controls playsinline class="w-full h-full object-contain"></video>
+          </div>
+        </div>
+
+        <!-- Upload Real Video / Photos Toolbar -->
+        <div class="mt-6 max-w-2xl mx-auto bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-left">
+            <p class="text-sm font-semibold text-white">🎬 Punya File Video Kenangan 4 Tahun?</p>
+            <p class="text-xs text-slate-400">Pilih video MP4/MOV dari galeri HP atau laptopmu untuk diputar di bingkai ini.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:brightness-110 text-white text-xs sm:text-sm font-bold cursor-pointer shadow-lg transition">
+              📁 Pilih Video Kenangan
+              <input id="input-upload-video" type="file" accept="video/*" class="hidden" />
+            </label>
+            <button id="btn-back-to-anim" class="hidden px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 cursor-pointer">
+              Animasi 4 Tahun
+            </button>
+          </div>
+        </div>
+
+        <!-- 4-Year Milestone Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 text-left">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 hover:border-pink-400/40 transition">
+            <div class="text-amber-300 font-display font-bold text-sm mb-1">Tahun Ke-1 ✨</div>
+            <div class="font-semibold text-white text-sm mb-1">Awal Bertemu & Jatuh Hati</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Dari obrolan sederhana sampai akhirnya sadar kalau kamu adalah rumah paling nyaman.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 hover:border-pink-400/40 transition">
+            <div class="text-pink-300 font-display font-bold text-sm mb-1">Tahun Ke-2 🌸</div>
+            <div class="font-semibold text-white text-sm mb-1">Belajar Saling Mengerti</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Melewati tawa, ngambek kecil, dan ribuan cerita yang bikin kita makin dewasa.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 hover:border-pink-400/40 transition">
+            <div class="text-purple-300 font-display font-bold text-sm mb-1">Tahun Ke-3 💫</div>
+            <div class="font-semibold text-white text-sm mb-1">Saling Menguatkan</div>
+            <p class="text-xs text-slate-300 leading-relaxed">Apa pun tantangannya, selalu ada genggam tanganmu yang bikin semuanya terasa ringan.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4 hover:border-pink-400/40 transition">
+            <div class="text-rose-300 font-display font-bold text-sm mb-1">Tahun Ke-4 💍</div>
+            <div class="font-semibold text-white text-sm mb-1">Menuju Masa Depan</div>
+            <p class="text-xs text-slate-300 leading-relaxed">4 tahun bukan waktu yang sebentar, dan aku masih ingin merayakan puluhan tahun lagi bersamamu.</p>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <button id="btn-mega-celebration" class="btn-magic px-8 py-4 rounded-full font-display font-bold text-lg text-white shadow-2xl active:scale-95 transition cursor-pointer">
+            🎆 Rayakan Dengan Kembang Api Besar! 🎆
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div id="toast-text" class="glass-card px-5 py-3 rounded-full text-sm font-semibold text-amber-200 border border-amber-300/30 shadow-2xl"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. WEB AUDIO API SOUND ENGINE (Music, Explosions, Chimes, Game SFX)
+    ========================================================================= */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.enabled = false;
+        this.bgmTimer = null;
+        this.noteIndex = 0;
+        // Happy Birthday melody notes (Hz) & durations
+        this.melody = [
+          [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.1],
+          [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.1],
+          [261.63, 0.3], [261.63, 0.3], [523.25, 0.6], [440.00, 0.6], [349.23, 0.6], [329.63, 0.6], [293.66, 1.0],
+          [466.16, 0.3], [466.16, 0.3], [440.00, 0.6], [349.23, 0.6], [392.00, 0.6], [349.23, 1.2]
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      toggle() {
+        this.init();
+        this.enabled = !this.enabled;
+        if (this.enabled) {
+          this.startBgm();
+        } else {
+          this.stopBgm();
+        }
+        return this.enabled;
+      }
+
+      enableIfNeeded() {
+        if (!this.enabled) {
+          this.init();
+          this.enabled = true;
+          this.startBgm();
+          updateAudioUI();
+        }
+      }
+
+      startBgm() {
+        this.stopBgm();
+        const playNext = () => {
+          if (!this.enabled) return;
+          const [freq, dur] = this.melody[this.noteIndex % this.melody.length];
+          this.playTone(freq, dur * 0.85, 'triangle', 0.06);
+          this.noteIndex++;
+          this.bgmTimer = setTimeout(playNext, dur * 520);
+        };
+        playNext();
+      }
+
+      stopBgm() {
+        if (this.bgmTimer) {
+          clearTimeout(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      }
+
+      playTone(freq, duration = 0.25, type = 'sine', volume = 0.12) {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(volume, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      playExplosion() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        // Filtered white noise boom
+        const bufferSize = this.ctx.sampleRate * 0.6;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.14));
+        }
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(520, now);
+        filter.frequency.exponentialRampToValueAtTime(85, now + 0.55);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(now);
+      }
+
+      playSparkle() {
+        if (!this.enabled) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+          setTimeout(() => this.playTone(f, 0.22, 'sine', 0.1), idx * 65);
+        });
+      }
+
+      playPop() {
+        this.playTone(420, 0.1, 'sine', 0.12);
+      }
+    }
+
+    const sfx = new SoundEngine();
+
+    function updateAudioUI() {
+      const icon = document.getElementById('audio-icon');
+      const label = document.getElementById('audio-label');
+      if (sfx.enabled) {
+        icon.textContent = '🎵';
+        label.textContent = 'Musik On';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Musik Off';
+      }
+    }
+
+    document.getElementById('btn-audio-toggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      sfx.toggle();
+      updateAudioUI();
+      showToast(sfx.enabled ? '🎶 Musik ulang tahun dinyalakan!' : '🔇 Suara dimatikan');
+    });
+
+    /* =========================================================================
+       2. FIREWORKS & CONFETTI EXPLOSION PARTICLE ENGINE
+    ========================================================================= */
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+    let rockets = [];
+
+    function resizeFxCanvas() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    resizeFxCanvas();
+
+    const PALETTE = ['#ff4d94', '#ffd166', '#06d6a0', '#4cc9f0', '#b5179e', '#ff758f', '#ffffff'];
+
+    function createExplosion(x, y, count = 65, includeConfetti = true) {
+      sfx.playExplosion();
+      const baseHue = Math.floor(Math.random() * 360);
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 2.2 + Math.random() * 6.5;
+        const isConfetti = includeConfetti && i % 3 === 0;
+        const color = isConfetti
+          ? PALETTE[Math.floor(Math.random() * PALETTE.length)]
+          : `hsl(${(baseHue + Math.random() * 50) % 360}, 95%, 65%)`;
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.013 + Math.random() * 0.015,
+          size: isConfetti ? 6 + Math.random() * 4 : 2.5 + Math.random() * 2.5,
+          color,
+          isConfetti,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          gravity: isConfetti ? 0.09 : 0.06
+        });
+      }
+    }
+
+    function launchFireworkShow(burstCount = 5) {
+      for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => {
+          const rx = window.innerWidth * (0.18 + Math.random() * 0.64);
+          const ry = window.innerHeight * (0.18 + Math.random() * 0.42);
+          createExplosion(rx, ry, 75, true);
+        }, i * 320);
+      }
+    }
+
+    function animateFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        p.rotation += p.vRot;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rotation);
+        fxCtx.fillStyle = p.color;
+
+        if (p.isConfetti) {
+          fxCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+        } else {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(animateFx);
+    }
+    animateFx();
+
+    // Tap anywhere on screen for instant spark explosion
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('.bb-grid') || e.target.closest('.piece-slot')) return;
+      createExplosion(e.clientX, e.clientY, 32, true);
+    });
+
+    document.getElementById('btn-firework-burst').addEventListener('click', () => {
+      sfx.enableIfNeeded();
+      launchFireworkShow(4);
+    });
+
+    /* =========================================================================
+       3. AMBIENT FLOATING HEARTS & SPARKLES
+    ========================================================================= */
+    function initAmbientParticles() {
+      const container = document.getElementById('ambient-container');
+      const symbols = ['💖', '✨', '🌸', '💛', '🎂', '💫'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-particle text-lg sm:text-xl';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.animationDuration = `${11 + Math.random() * 14}s`;
+        el.style.animationDelay = `${-Math.random() * 15}s`;
+        container.appendChild(el);
+      }
+    }
+    initAmbientParticles();
+
+    /* =========================================================================
+       4. TOAST HELPER & STAGE NAVIGATION
+    ========================================================================= */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-4');
+      banner.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-4');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function revealStage(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden-stage');
+      el.classList.add('visible-stage');
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+
+    // Intro Button -> Explosion + Reveal Cake
+    document.getElementById('btn-start-surprise').addEventListener('click', () => {
+      sfx.enableIfNeeded();
+      launchFireworkShow(5);
+      revealStage('stage-cake');
+      showToast('🎂 Yuk tiup lilin ulang tahunmu dulu, Khoerudina!');
+    });
+
+    /* =========================================================================
+       5. STAGE 2: CANDLE BLOWING & TYPEWRITER LOVE LETTER
+    ========================================================================= */
+    const candles = document.querySelectorAll('.candle-item');
+    let litCount = candles.length;
+
+    candles.forEach((candle) => {
+      candle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (candle.dataset.lit !== 'true') return;
+
+        candle.dataset.lit = 'false';
+        litCount--;
+        sfx.playPop();
+
+        const flameWrapper = candle.querySelector('.flame-wrapper');
+        flameWrapper.innerHTML = `<div class="smoke-puff w-3 h-3 rounded-full bg-slate-300/70 blur-[2px] absolute bottom-1 left-1/2"></div>`;
+
+        if (litCount === 0) {
+          onAllCandlesBlown();
+        } else {
+          showToast(`🕯️ Tinggal ${litCount} lilin lagi!`);
+        }
+      });
+    });
+
+    function onAllCandlesBlown() {
+      sfx.playSparkle();
+      launchFireworkShow(6);
+      document.getElementById('cake-instruction').innerHTML =
+        `<span class="text-amber-300 font-bold">Yeay! Semua lilin sudah ditiup! 🎉 Semoga semua doamu terkabul!</span>`;
+
+      const letterBox = document.getElementById('love-letter-box');
+      letterBox.classList.remove('hidden');
+
+      const message = `Selamat ulang tahun, Khoerudina! Di hari spesialmu ini, aku cuma mau bilang betapa bersyukurnya aku punya kamu di hidupku. Empat tahun kita berjalan bareng bukan waktu yang singkat—ada tawa, cerita, perjuangan, dan kenangan yang selalu bikin aku jatuh hati lagi setiap harinya. Semoga di usia yang baru ini kamu selalu sehat, makin bahagia, dimudahkan semua impiannya, dan kita terus melangkah bersama selamanya. I love you! ❤️`;
+
+      const targetEl = document.getElementById('love-letter-text');
+      targetEl.textContent = '';
+      let idx = 0;
+      const typer = setInterval(() => {
+        targetEl.textContent += message.charAt(idx);
+        idx++;
+        if (idx >= message.length) clearInterval(typer);
+      }, 22);
+    }
+
+    document.getElementById('btn-to-gifts').addEventListener('click', () => {
+      sfx.playSparkle();
+      revealStage('stage-gifts');
+    });
+
+    /* =========================================================================
+       6. STAGE 3: LUCKY GIFT UNBOXING (4 MYSTERY BOXES)
+    ========================================================================= */
+    const LUCKY_REWARDS = [
+      {
+        id: 1,
+        boxColor: 'from-pink-500 to-rose-600',
+        ribbonColor: 'bg-amber-300',
+        title: 'Voucher Dinner Romantis 🍽️✨',
+        desc: 'Bebas pilih restoran atau makanan favoritmu kapan pun kamu mau, 100% ditraktir!'
+      },
+      {
+        id: 2,
+        boxColor: 'from-purple-500 to-indigo-600',
+        ribbonColor: 'bg-pink-300',
+        title: 'Kartu "Yes Day" Seharian 👑💖',
+        desc: 'Selama 1 hari penuh, semua keinginan dan rencana jalan-jalanmu wajib dituruti!'
+      },
+      {
+        id: 3,
+        boxColor: 'from-amber-500 to-orange-600',
+        ribbonColor: 'bg-white',
+        title: 'Voucher Jajan & Belanja Lucu 🛍️🧋',
+        desc: 'Berlaku untuk beli boba, kopi, skincare, atau barang gemas pilihan Khoerudina!'
+      },
+      {
+        id: 4,
+        boxColor: 'from-emerald-500 to-teal-600',
+        ribbonColor: 'bg-amber-200',
+        title: 'Unlimited Peluk & Movie Date 🎬🧸',
+        desc: 'Paket lengkap nonton film berdua plus pelukan hangat tanpa batas masa berlaku!'
+      }
+    ];
+
+    let openedGiftCount = 0;
+
+    function renderGiftBoxes() {
+      const grid = document.getElementById('gift-boxes-grid');
+      grid.innerHTML = '';
+
+      LUCKY_REWARDS.forEach((gift, index) => {
+        const card = document.createElement('div');
+        card.className = 'flex flex-col items-center';
+        card.innerHTML = `
+          <button data-gift-idx="${index}" class="gift-box-btn gift-box-idle w-full aspect-square max-w-[140px] rounded-2xl bg-gradient-to-br ${gift.boxColor} relative shadow-xl border border-white/25 flex flex-col items-center justify-center p-3 group">
+            <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-4 ${gift.ribbonColor} opacity-90"></div>
+            <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-4 ${gift.ribbonColor} opacity-90"></div>
+            <span class="relative z-10 text-4xl sm:text-5xl drop-shadow-md group-hover:scale-110 transition">🎁</span>
+            <span class="relative z-10 mt-2 px-2.5 py-0.5 rounded-full bg-black/40 text-[11px] font-bold text-white">Kado #${index + 1}</span>
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll('.gift-box-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = Number(btn.dataset.giftIdx);
+          if (btn.dataset.opened === 'true') return;
+
+          btn.dataset.opened = 'true';
+          btn.classList.remove('gift-box-idle');
+          btn.classList.add('opacity-65', 'scale-95');
+          btn.innerHTML = `<span class="text-3xl">🎊</span><span class="text-xs font-bold mt-1 text-amber-200">Terbuka!</span>`;
+
+          const rect = btn.getBoundingClientRect();
+          createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 70, true);
+          sfx.playSparkle();
+
+          const reward = LUCKY_REWARDS[idx];
+          const list = document.getElementById('claimed-vouchers-container');
+          const voucherEl = document.createElement('div');
+          voucherEl.className = 'bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-amber-500/20 border border-amber-300/40 rounded-2xl p-4 text-left flex items-start gap-3.5 animate-[fadeSlideIn_0.45s_ease]';
+          voucherEl.innerHTML = `
+            <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-2xl shrink-0">🎟️</div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Lucky Gift #${idx + 1} Didapatkan!</div>
+              <div class="font-display font-bold text-base sm:text-lg text-white">${reward.title}</div>
+              <p class="text-xs sm:text-sm text-slate-200 mt-0.5">${reward.desc}</p>
+            </div>
+          `;
+          list.prepend(voucherEl);
+
+          openedGiftCount++;
+          showToast(`🎉 Selamat! Kamu dapat: ${reward.title}`);
+
+          if (openedGiftCount >= 1) {
+            document.getElementById('next-to-game-wrap').classList.remove('hidden');
+          }
+        });
+      });
+    }
+    renderGiftBoxes();
+
+    document.getElementById('btn-to-game').addEventListener('click', () => {
+      sfx.playSparkle();
+      revealStage('stage-game');
+      initBlockBlast();
+    });
+
+    /* =========================================================================
+       7. STAGE 4: PLAYABLE BLOCK BLAST MINI-GAME (8x8 GRID)
+    ========================================================================= */
+    const BOARD_SIZE = 8;
+    const TARGET_SCORE = 250;
+    let boardState = [];
+    let trayPieces = [];
+    let selectedPieceIdx = null;
+    let bbScore = 0;
+    let gameWon = false;
+
+    const BLOCK_SHAPES = [
+      { cells: [[0,0]], color: '#ff4d94' },
+      { cells: [[0,0],[0,1]], color: '#ffd166' },
+      { cells: [[0,0],[1,0]], color: '#06d6a0' },
+      { cells: [[0,0],[0,1],[0,2]], color: '#4cc9f0' },
+      { cells: [[0,0],[1,0],[2,0]], color: '#c77dff' },
+      { cells: [[0,0],[0,1],[1,0],[1,1]], color: '#ff758f' }, // 2x2 square
+      { cells: [[0,0],[1,0],[1,1]], color: '#f72585' },       // L-mini
+      { cells: [[0,1],[1,0],[1,1]], color: '#4895ef' },       // J-mini
+      { cells: [[0,0],[0,1],[0,2],[0,3]], color: '#ffb703' }, // 4-line H
+      { cells: [[0,0],[1,0],[2,0],[3,0]], color: '#80ed99' }  // 4-line V
+    ];
+
+    function initBlockBlast() {
+      boardState = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null));
+      bbScore = 0;
+      gameWon = false;
+      updateScoreUI();
+      renderBoard();
+      refillTray();
+    }
+
+    function refillTray() {
+      trayPieces = [];
+      for (let i = 0; i < 3; i++) {
+        const template = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
+        trayPieces.push(JSON.parse(JSON.stringify(template)));
+      }
+      selectedPieceIdx = 0;
+      renderTray();
+    }
+
+    function renderBoard() {
+      const boardEl = document.getElementById('bb-board');
+      boardEl.innerHTML = '';
+
+      for (let r = 0; r < BOARD_SIZE; r++) {
+        for (let c = 0; c < BOARD_SIZE; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'bb-cell';
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+
+          if (boardState[r][c]) {
+            cell.classList.add('filled');
+            cell.style.backgroundColor = boardState[r][c];
+          }
+
+          cell.addEventListener('pointerenter', () => previewPlacement(r, c));
+          cell.addEventListener('pointerleave', clearPreview);
+          cell.addEventListener('click', (e) => {
+            e.stopPropagation();
+            attemptPlacePiece(r, c);
+          });
+
+          boardEl.appendChild(cell);
+        }
+      }
+    }
+
+    function renderTray() {
+      const trayEl = document.getElementById('bb-tray');
+      trayEl.innerHTML = '';
+
+      trayPieces.forEach((piece, idx) => {
+        const slot = document.createElement('div');
+        slot.className = `piece-slot ${selectedPieceIdx === idx ? 'selected' : ''}`;
+
+        if (!piece) {
+          slot.innerHTML = `<span class="text-xs text-slate-600">✓</span>`;
+          slot.style.cursor = 'default';
+          trayEl.appendChild(slot);
+          return;
+        }
+
+        const maxR = Math.max(...piece.cells.map(p => p[0])) + 1;
+        const maxC = Math.max(...piece.cells.map(p => p[1])) + 1;
+
+        const miniGrid = document.createElement('div');
+        miniGrid.style.display = 'grid';
+        miniGrid.style.gridTemplateColumns = `repeat(${maxC}, 16px)`;
+        miniGrid.style.gap = '3px';
+
+        for (let r = 0; r < maxR; r++) {
+          for (let c = 0; c < maxC; c++) {
+            const dot = document.createElement('div');
+            dot.style.width = '16px';
+            dot.style.height = '16px';
+            dot.style.borderRadius = '4px';
+            const isFilled = piece.cells.some(pt => pt[0] === r && pt[1] === c);
+            if (isFilled) {
+              dot.style.backgroundColor = piece.color;
+              dot.style.boxShadow = 'inset 0 1px 2px rgba(255,255,255,0.5)';
+            }
+            miniGrid.appendChild(dot);
+          }
+        }
+
+        slot.appendChild(miniGrid);
+        slot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedPieceIdx = idx;
+          sfx.playPop();
+          renderTray();
+        });
+
+        trayEl.appendChild(slot);
+      });
+    }
+
+    function canPlace(piece, startR, startC) {
+      if (!piece) return false;
+      return piece.cells.every(([dr, dc]) => {
+        const nr = startR + dr;
+        const nc = startC + dc;
+        return nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE && boardState[nr][nc] === null;
+      });
+    }
+
+    function clearPreview() {
+      document.querySelectorAll('.bb-cell').forEach(el => {
+        el.classList.remove('preview-valid', 'preview-invalid');
+      });
+    }
+
+    function previewPlacement(startR, startC) {
+      clearPreview();
+      if (selectedPieceIdx === null || !trayPieces[selectedPieceIdx]) return;
+      const piece = trayPieces[selectedPieceIdx];
+      const valid = canPlace(piece, startR, startC);
+
+      piece.cells.forEach(([dr, dc]) => {
+        const nr = startR + dr;
+        const nc = startC + dc;
+        if (nr >= 0 && nr < BOARD_SIZE && nc >= 0 && nc < BOARD_SIZE) {
+          const cellEl = document.querySelector(`.bb-cell[data-r="${nr}"][data-c="${nc}"]`);
+          if (cellEl) cellEl.classList.add(valid ? 'preview-valid' : 'preview-invalid');
+        }
+      });
+    }
+
+    function attemptPlacePiece(startR, startC) {
+      if (selectedPieceIdx === null || !trayPieces[selectedPieceIdx]) {
+        showToast('👆 Pilih salah satu balok di bawah dulu ya!');
+        return;
+      }
+
+      const piece = trayPieces[selectedPieceIdx];
+      if (!canPlace(piece, startR, startC)) {
+        sfx.playTone(180, 0.14, 'sawtooth', 0.08);
+        showToast('⚠️ Posisi tidak muat, coba kotak lain!');
+        return;
+      }
+
+      // Place piece
+      piece.cells.forEach(([dr, dc]) => {
+        boardState[startR + dr][startC + dc] = piece.color;
+      });
+
+      bbScore += piece.cells.length * 12;
+      sfx.playPop();
+      trayPieces[selectedPieceIdx] = null;
+
+      // Auto-select next remaining piece
+      selectedPieceIdx = trayPieces.findIndex(p => p !== null);
+      if (selectedPieceIdx === -1) selectedPieceIdx = null;
+
+      checkAndClearLines();
+      renderBoard();
+      renderTray();
+      updateScoreUI();
+
+      if (trayPieces.every(p => p === null)) {
+        setTimeout(refillTray, 220);
+      } else if (!hasAnyValidMove()) {
+        showToast('🔄 Papan penuh! Mengacak ulang balok spesial buatmu...');
+        setTimeout(() => {
+          boardState = Array.from({ length: BOARD_SIZE }, () => Array(BOARD_SIZE).fill(null));
+          renderBoard();
+          refillTray();
+        }, 750);
+      }
+    }
+
+    function checkAndClearLines() {
+      const fullRows = [];
+      const fullCols = [];
+
+      for (let r = 0; r < BOARD_SIZE; r++) {
+        if (boardState[r].every(cell => cell !== null)) fullRows.push(r);
+      }
+      for (let c = 0; c < BOARD_SIZE; c++) {
+        let colFull = true;
+        for (let r = 0; r < BOARD_SIZE; r++) {
+          if (boardState[r][c] === null) { colFull = false; break; }
+        }
+        if (colFull) fullCols.push(c);
+      }
+
+      const linesCleared = fullRows.length + fullCols.length;
+      if (linesCleared > 0) {
+        fullRows.forEach(r => {
+          for (let c = 0; c < BOARD_SIZE; c++) boardState[r][c] = null;
+        });
+        fullCols.forEach(c => {
+          for (let r = 0; r < BOARD_SIZE; r++) boardState[r][c] = null;
+        });
+
+        const bonus = linesCleared * 100;
+        bbScore += bonus;
+        sfx.playSparkle();
+        const boardRect = document.getElementById('bb-board').getBoundingClientRect();
+        createExplosion(boardRect.left + boardRect.width / 2, boardRect.top + boardRect.height / 2, 55, true);
+        showToast(`💥 BOOM! ${linesCleared} Baris Hancur (+${bonus} Poin)!`);
+      }
+    }
+
+    function hasAnyValidMove() {
+      return trayPieces.some(piece => {
+        if (!piece) return false;
+        for (let r = 0; r < BOARD_SIZE; r++) {
+          for (let c = 0; c < BOARD_SIZE; c++) {
+            if (canPlace(piece, r, c)) return true;
+          }
+        }
+        return false;
+      });
+    }
+
+    function updateScoreUI() {
+      document.getElementById('bb-score').textContent = bbScore;
+      const pct = Math.min(100, Math.round((bbScore / TARGET_SCORE) * 100));
+      document.getElementById('bb-progress-bar').style.width = `${pct}%`;
+      document.getElementById('bb-progress-text').textContent = `${pct}%`;
+
+      if (bbScore >= TARGET_SCORE && !gameWon) {
+        gameWon = true;
+        unlockGrandFinale();
+      }
+    }
+
+    document.getElementById('bb-reset-btn').addEventListener('click', () => {
+      initBlockBlast();
+      showToast('🔄 Papan Block Blast direset!');
+    });
+
+    document.getElementById('bb-skip-btn').addEventListener('click', () => {
+      if (!gameWon) {
+        gameWon = true;
+        bbScore = TARGET_SCORE;
+        updateScoreUI();
+        unlockGrandFinale();
+      }
+    });
+
+    function unlockGrandFinale() {
+      sfx.playSparkle();
+      launchFireworkShow(8);
+      showToast('🏆 SELAMAT! Kado Utama Video Kenangan 4 Tahun Terbuka!');
+      setTimeout(() => {
+        revealStage('stage-finale');
+        startMemoryMovie();
+      }, 650);
+    }
+
+    /* =========================================================================
+       8. STAGE 5: 4-YEAR RELATIONSHIP ANIMATED MOVIE & REAL VIDEO UPLOADER
+    ========================================================================= */
+    const movieCanvas = document.getElementById('memory-movie-canvas');
+    const mCtx = movieCanvas.getContext('2d');
+    let moviePlaying = true;
+    let movieStartTime = null;
+    let moviePausedElapsed = 0;
+    let movieRaf = null;
+
+    const CHAPTERS = [
+      {
+        duration: 5500,
+        badge: 'Bab 1/5 • 2022 - 2023',
+        yearTag: 'TAHUN PERTAMA',
+        title: 'Awal Cerita & Pertemuan Kita ✨',
+        subtitle: 'Dari sapaan sederhana, hingga akhirnya kamu menjadi alasan tersenyum setiap hari.',
+        bg1: '#2b0938',
+        bg2: '#59114d',
+        icon: '💌'
+      },
+      {
+        duration: 5500,
+        badge: 'Bab 2/5 • 2023 - 2024',
+        yearTag: 'TAHUN KEDUA',
+        title: 'Tumbuh & Belajar Bersama 🌸',
+        subtitle: 'Ribuan tawa, jalan-jalan sore, dan saling belajar memahami satu sama lain.',
+        bg1: '#161b40',
+        bg2: '#3a236b',
+        icon: '🌷'
+      },
+      {
+        duration: 5500,
+        badge: 'Bab 3/5 • 2024 - 2025',
+        yearTag: 'TAHUN KETIGA',
+        title: 'Suka, Duka & Saling Menguatkan 💫',
+        subtitle: 'Terima kasih selalu ada di saat mudah maupun sulit, tak pernah melepas genggaman.',
+        bg1: '#331229',
+        bg2: '#7a1c4b',
+        icon: '🤝'
+      },
+      {
+        duration: 5500,
+        badge: 'Bab 4/5 • 2025 - 2026',
+        yearTag: 'TAHUN KEEMPAT',
+        title: '4 Tahun Penuh Cinta 💖',
+        subtitle: 'Empat tahun bersama Khoerudina adalah bab paling indah dalam hidupku.',
+        bg1: '#1e1035',
+        bg2: '#6b1d5c',
+        icon: '💑'
+      },
+      {
+        duration: 7000,
+        badge: 'Bab 5/5 • Selamanya',
+        yearTag: 'HAPPY BIRTHDAY KHOERUDINA',
+        title: 'Semoga Bahagia Selalu, Sayang 🎂🎉',
+        subtitle: 'Mari terus tulis tahun ke-5, ke-10, dan selamanya bersama-sama. I Love You! ❤️',
+        bg1: '#3b0d2e',
+        bg2: '#9e2a55',
+        icon: '👑'
+      }
+    ];
+
+    const TOTAL_MOVIE_MS = CHAPTERS.reduce((acc, c) => acc + c.duration, 0);
+
+    function startMemoryMovie() {
+      movieCanvas.width = 960;
+      movieCanvas.height = 540;
+      movieStartTime = performance.now();
+      moviePausedElapsed = 0;
+      moviePlaying = true;
+      updateMoviePlayUI();
+      if (movieRaf) cancelAnimationFrame(movieRaf);
+      movieRaf = requestAnimationFrame(renderMemoryMovie);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currentY);
+          line = words[n] + ' ';
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currentY);
+    }
+
+    function renderMemoryMovie(now) {
+      if (!moviePlaying) return;
+
+      const elapsed = (now - movieStartTime) % TOTAL_MOVIE_MS;
+      let acc = 0;
+      let activeChapter = CHAPTERS[0];
+      let chapterLocalTime = 0;
+
+      for (const ch of CHAPTERS) {
+        if (elapsed >= acc && elapsed < acc + ch.duration) {
+          activeChapter = ch;
+          chapterLocalTime = elapsed - acc;
+          break;
+        }
+        acc += ch.duration;
+      }
+
+      document.getElementById('movie-chapter-badge').textContent = activeChapter.badge;
+
+      const progress = chapterLocalTime / activeChapter.duration;
+      const fadeAlpha = progress < 0.12
+        ? progress / 0.12
+        : progress > 0.88
+          ? (1 - progress) / 0.12
+          : 1;
+
+      const W = movieCanvas.width;
+      const H = movieCanvas.height;
+
+      // Gradient Backdrop
+      const grad = mCtx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, activeChapter.bg1);
+      grad.addColorStop(1, activeChapter.bg2);
+      mCtx.fillStyle = grad;
+      mCtx.fillRect(0, 0, W, H);
+
+      // Animated Floating Bokeh Hearts & Stars inside Video
+      for (let i = 0; i < 22; i++) {
+        const bx = ((i * 97 + now * 0.03) % (W + 80)) - 40;
+        const by = H - ((i * 63 + now * (0.04 + (i % 4) * 0.015)) % (H + 80)) + 40;
+        const r = 4 + (i % 5) * 3;
+        mCtx.save();
+        mCtx.globalAlpha = 0.16 + (i % 3) * 0.07;
+        mCtx.fillStyle = i % 2 === 0 ? '#ffd166' : '#ff758f';
+        mCtx.beginPath();
+        mCtx.arc(bx, by, r, 0, Math.PI * 2);
+        mCtx.fill();
+        mCtx.restore();
+      }
+
+      // Romantic Decorative Border Frame
+      mCtx.save();
+      mCtx.strokeStyle = 'rgba(255, 209, 102, 0.35)';
+      mCtx.lineWidth = 3;
+      mCtx.strokeRect(28, 28, W - 56, H - 56);
+      mCtx.restore();
+
+      // Chapter Content with Smooth Zoom & Fade
+      mCtx.save();
+      mCtx.globalAlpha = Math.max(0, Math.min(1, fadeAlpha));
+      const scale = 0.96 + progress * 0.05;
+      mCtx.translate(W / 2, H / 2);
+      mCtx.scale(scale, scale);
+      mCtx.translate(-W / 2, -H / 2);
+
+      // Icon
+      mCtx.font = '64px sans-serif';
+      mCtx.textAlign = 'center';
+      mCtx.fillText(activeChapter.icon, W / 2, 165);
+
+      // Year Tag Pill
+      mCtx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      mCtx.fillStyle = '#ffd166';
+      mCtx.fillText(activeChapter.yearTag, W / 2, 215);
+
+      // Main Chapter Title
+      mCtx.font = 'bold 42px "Fredoka", sans-serif';
+      mCtx.fillStyle = '#ffffff';
+      mCtx.fillText(activeChapter.title, W / 2, 275);
+
+      // Subtitle Wrapped
+      mCtx.font = '500 23px "Plus Jakarta Sans", sans-serif';
+      mCtx.fillStyle = '#f8bbd0';
+      wrapCanvasText(mCtx, activeChapter.subtitle, W / 2, 330, 720, 34);
+
+      mCtx.restore();
+
+      // Overall Movie Timeline Progress Bar at Top
+      mCtx.fillStyle = 'rgba(255,255,255,0.18)';
+      mCtx.fillRect(0, 0, W, 6);
+      mCtx.fillStyle = '#ffd166';
+      mCtx.fillRect(0, 0, W * (elapsed / TOTAL_MOVIE_MS), 6);
+
+      movieRaf = requestAnimationFrame(renderMemoryMovie);
+    }
+
+    function updateMoviePlayUI() {
+      document.getElementById('movie-play-icon').textContent = moviePlaying ? '⏸️' : '▶️';
+      document.getElementById('movie-play-label').textContent = moviePlaying ? 'Jeda Film' : 'Lanjut Putar';
+    }
+
+    document.getElementById('btn-movie-playpause').addEventListener('click', () => {
+      if (moviePlaying) {
+        moviePlaying = false;
+        moviePausedElapsed = performance.now() - movieStartTime;
+      } else {
+        moviePlaying = true;
+        movieStartTime = performance.now() - moviePausedElapsed;
+        movieRaf = requestAnimationFrame(renderMemoryMovie);
+      }
+      updateMoviePlayUI();
+    });
+
+    document.getElementById('btn-movie-restart').addEventListener('click', () => {
+      startMemoryMovie();
+    });
+
+    // Real Video File Uploader Handler
+    document.getElementById('input-upload-video').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const url = URL.createObjectURL(file);
+      const videoEl = document.getElementById('custom-memory-video');
+      videoEl.src = url;
+
+      document.getElementById('animated-story-wrapper').classList.add('hidden');
+      document.getElementById('custom-video-wrapper').classList.remove('hidden');
+      document.getElementById('btn-back-to-anim').classList.remove('hidden');
+
+      // Pause background synth melody so video audio is clear
+      if (sfx.enabled) {
+        sfx.stopBgm();
+      }
+
+      videoEl.play().catch(() => {});
+      launchFireworkShow(4);
+      showToast('🎬 Video kenangan berhasil dimuat!');
+    });
+
+    document.getElementById('btn-back-to-anim').addEventListener('click', () => {
+      const videoEl = document.getElementById('custom-memory-video');
+      videoEl.pause();
+      document.getElementById('custom-video-wrapper').classList.add('hidden');
+      document.getElementById('animated-story-wrapper').classList.remove('hidden');
+      document.getElementById('btn-back-to-anim').classList.add('hidden');
+      if (sfx.enabled) sfx.startBgm();
+      startMemoryMovie();
+    });
+
+    document.getElementById('btn-mega-celebration').addEventListener('click', () => {
+      sfx.enableIfNeeded();
+      launchFireworkShow(10);
+      showToast('💖 Happy Birthday Khoerudina! Love you 3000!');
+    });
+  </script>
+</body>
+</html>
